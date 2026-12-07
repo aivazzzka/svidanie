@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Секретное приглашение 🧡</title>
+  <!-- Подключаем Tailwind CSS для быстрой и адаптивной верстки -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Подключаем уютный шрифт Nunito для мягких округлых букв -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =====================================================================
+       БАЗОВЫЕ НАСТРОЙКИ И УЮТНАЯ ПАЛИТРА
+       ===================================================================== */
+    :root {
+      --bg-cream: #FFFDF9;
+      --bg-warm: #FBF5EE;
+      --card-bg: #FFFFFF;
+      --accent-peach: #E6A87C;
+      --accent-caramel: #D4845A;
+      --accent-dark: #B86B43;
+      --text-choco: #5C3D2E;
+      --text-soft: #8C6D5E;
+      --border-soft: #F2E4D8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 20% 15%, #FFF4E6 0%, #FBF5EE 45%, #F5E8DA 100%);
+      color: var(--text-choco);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* =====================================================================
+       КОНТЕЙНЕР МОБИЛЬНОЙ ОТКРЫТКИ (КАК НА ONLYTEPLO.RU)
+       ===================================================================== */
+    .card-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      background: var(--bg-cream);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 480px) {
+      .card-shell {
+        min-height: 760px;
+        max-height: 860px;
+        border-radius: 36px;
+        box-shadow:
+          0 24px 60px -12px rgba(92, 61, 46, 0.16),
+          0 0 0 1px rgba(230, 168, 124, 0.25);
+        margin: 16px;
+      }
+    }
+
+    /* =====================================================================
+       ТАКТИЛЬНЫЕ КНОПКИ С ОБЪЁМНОЙ ТЕНЬЮ И ОТКЛИКОМ
+       ===================================================================== */
+    .btn-cozy {
+      background: linear-gradient(135deg, #E8A478 0%, #D4845A 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 22px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+      box-shadow:
+        0 8px 20px -4px rgba(212, 132, 90, 0.45),
+        0 3px 0 #B3663E,
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, opacity 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .btn-cozy:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow:
+        0 11px 24px -4px rgba(212, 132, 90, 0.52),
+        0 4px 0 #B3663E,
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-cozy:active:not(:disabled) {
+      transform: translateY(3px) scale(0.97);
+      box-shadow:
+        0 3px 8px -2px rgba(212, 132, 90, 0.4),
+        0 0px 0 #B3663E;
+    }
+
+    .btn-cozy:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: #FBF5EE;
+      color: var(--text-choco);
+      border: 1.5px solid #EAD8C8;
+      border-radius: 20px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #EAD8C8;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-secondary:active {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 0px 0 #EAD8C8;
+    }
+
+    /* =====================================================================
+       КАРТОЧКИ ВЫБОРА ВАРИАНТОВ
+       ===================================================================== */
+    .option-card {
+      background: #FFFFFF;
+      border: 2px solid #F2E4D8;
+      border-radius: 24px;
+      box-shadow: 0 4px 14px rgba(92, 61, 46, 0.04);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .option-card:active {
+      transform: scale(0.97);
+    }
+
+    .option-card.selected {
+      background: #FFF8F1;
+      border-color: #D4845A;
+      box-shadow:
+        0 8px 20px -4px rgba(212, 132, 90, 0.22),
+        0 0 0 3px rgba(230, 168, 124, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .chip-btn {
+      background: #FFFFFF;
+      border: 1.5px solid #EEDFD2;
+      border-radius: 16px;
+      color: var(--text-choco);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 14px;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .chip-btn:active {
+      transform: scale(0.95);
+    }
+
+    .chip-btn.selected {
+      background: #D4845A;
+      border-color: #D4845A;
+      color: #FFFFFF;
+      box-shadow: 0 5px 12px rgba(212, 132, 90, 0.3);
+    }
+
+    /* =====================================================================
+       СКРЕТЧ-КАРТА (CANVAS)
+       ===================================================================== */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow:
+        0 14px 32px -6px rgba(92, 61, 46, 0.16),
+        inset 0 0 0 2px rgba(230, 168, 124, 0.3);
+      background: linear-gradient(160deg, #FFF9F2 0%, #FDEBD9 100%);
+      touch-action: none; /* Важно для плавного стирания пальцем без скролла */
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      cursor: grab;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    #scratchCanvas.revealed {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.04);
+    }
+
+    /* =====================================================================
+       ПЛАВНЫЕ АНИМАЦИИ ЭКРАНОВ И КАПИБАР
+       ===================================================================== */
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 12px 22px 26px;
+      animation: screenEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes screenEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes wiggleCapy {
+      0%, 100% { transform: rotate(-2deg) scale(1); }
+      50% { transform: rotate(2.5deg) scale(1.02); }
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.14); }
+    }
+
+    @keyframes handSwipe {
+      0% { transform: translate(-18px, -8px) rotate(-12deg); opacity: 0.85; }
+      50% { transform: translate(22px, 10px) rotate(12deg); opacity: 1; }
+      100% { transform: translate(-18px, -8px) rotate(-12deg); opacity: 0.85; }
+    }
+
+    .anim-float { animation: floatSlow 3.6s ease-in-out infinite; }
+    .anim-wiggle { animation: wiggleCapy 3s ease-in-out infinite; transform-origin: bottom center; }
+    .anim-heart { animation: pulseHeart 1.8s ease-in-out infinite; }
+    .anim-hand { animation: handSwipe 2s ease-in-out infinite; }
+
+    /* Конфетти-частицы при открытии скретч-карты */
+    .particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 22px;
+      animation: particleFly 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes particleFly {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    /* Перфорированный билетик на финальном экране */
+    .ticket-box {
+      background: #FFF9F3;
+      border: 2px dashed #E4B48C;
+      border-radius: 26px;
+      position: relative;
+    }
+    .ticket-box::before,
+    .ticket-box::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      background: var(--bg-cream);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      border: 2px solid #E4B48C;
+    }
+    .ticket-box::before { left: -13px; border-left-color: transparent; border-bottom-color: transparent; transform: translateY(-50%) rotate(45deg); }
+    .ticket-box::after { right: -13px; border-right-color: transparent; border-top-color: transparent; transform: translateY(-50%) rotate(45deg); }
+  </style>
+</head>
+<body>
+
+  <!-- Основной контейнер мобильной открытки -->
+  <main class="card-shell" id="appCard">
+
+    <!-- Декоративные фоновые элементы (лапки и апельсинки) -->
+    <div class="pointer-events-none absolute -top-6 -right-6 opacity-15 text-6xl select-none">🍊</div>
+    <div class="pointer-events-none absolute bottom-12 -left-5 opacity-10 text-5xl select-none rotate-12">🐾</div>
+
+    <!-- Верхняя панель навигации и прогресс-бар (как в сторис / onlyteplo) -->
+    <header class="px-5 pt-4 pb-2 z-20">
+      <!-- Полоски прогресса по 5 шагам -->
+      <div class="grid grid-cols-5 gap-1.5 mb-3" id="progressBars">
+        <div class="h-1.5 rounded-full bg-[#EAD8C8] overflow-hidden"><div class="h-full bg-[#D4845A] transition-all duration-300 w-full" id="prog-1"></div></div>
+        <div class="h-1.5 rounded-full bg-[#EAD8C8] overflow-hidden"><div class="h-full bg-[#D4845A] transition-all duration-300 w-0" id="prog-2"></div></div>
+        <div class="h-1.5 rounded-full bg-[#EAD8C8] overflow-hidden"><div class="h-full bg-[#D4845A] transition-all duration-300 w-0" id="prog-3"></div></div>
+        <div class="h-1.5 rounded-full bg-[#EAD8C8] overflow-hidden"><div class="h-full bg-[#D4845A] transition-all duration-300 w-0" id="prog-4"></div></div>
+        <div class="h-1.5 rounded-full bg-[#EAD8C8] overflow-hidden"><div class="h-full bg-[#D4845A] transition-all duration-300 w-0" id="prog-5"></div></div>
+      </div>
+
+      <!-- Кнопка «Назад» и переключатель звука -->
+      <div class="flex items-center justify-between h-8">
+        <button id="backBtn" onclick="goBack()" class="invisible flex items-center gap-1 text-sm font-bold text-[#8C6D5E] hover:text-[#5C3D2E] py-1 px-2 rounded-xl active:scale-95 transition">
+          <span>←</span> <span>Назад</span>
+        </button>
+
+        <div class="text-xs font-extrabold tracking-wider uppercase text-[#B99684] bg-[#FBF5EE] px-3 py-1 rounded-full border border-[#F0E1D4]">
+          capy invitation 🐾
+        </div>
+
+        <button id="soundToggle" onclick="toggleSound()" title="Звук отклика" class="text-sm font-bold text-[#8C6D5E] bg-[#FBF5EE] w-8 h-8 rounded-full flex items-center justify-center border border-[#F0E1D4] active:scale-90 transition">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         ЭКРАН 1: СКРЕТЧ-КАРТА (СТИРАНИЕ ПАЛЬЦЕМ)
+         =================================================================== -->
+    <section class="screen active justify-between" id="screen-1">
+      <div class="text-center mt-1">
+        <span class="inline-block bg-[#FFF0E2] text-[#C87449] text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+          Специально для тебя ✨
+        </span>
+        <h1 class="text-2xl sm:text-[26px] font-black leading-tight text-[#5C3D2E]">
+          У тебя секретное приглашение...
+        </h1>
+        <p class="text-sm font-semibold text-[#8C6D5E] mt-1.5" id="scratchHintText">
+          Потри карточку пальцем, чтобы открыть 🐾
+        </p>
+      </div>
+
+      <!-- Интерактивная скретч-область -->
+      <div class="my-auto py-3">
+        <div class="scratch-wrapper" id="scratchContainer">
+          <!-- Нижний слой: открывается под скретч-покрытием -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center select-none">
+            <!-- Милая капибара с апельсинкой на голове (SVG) -->
+            <div class="anim-wiggle mb-2">
+              <svg width="146" height="132" viewBox="0 0 160 145" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Мягкая тень -->
+                <ellipse cx="80" cy="132" rx="48" ry="8" fill="#E6C9B3" opacity="0.55"/>
+                <!-- Тело капибары -->
+                <path d="M40 105C40 78 56 64 82 64C108 64 122 80 122 106C122 122 110 130 81 130C52 130 40 121 40 105Z" fill="#B67B52"/>
+                <!-- Животик -->
+                <ellipse cx="82" cy="105" rx="25" ry="18" fill="#C98E65" opacity="0.65"/>
+                <!-- Лапки -->
+                <rect x="54" y="116" width="16" height="14" rx="7" fill="#8C5837"/>
+                <rect x="92" y="116" width="16" height="14" rx="7" fill="#8C5837"/>
+                <!-- Ушки -->
+                <ellipse cx="55" cy="40" rx="9" ry="11" transform="rotate(-18 55 40)" fill="#8C5837"/>
+                <ellipse cx="107" cy="40" rx="9" ry="11" transform="rotate(18 107 40)" fill="#8C5837"/>
+                <!-- Голова -->
+                <rect x="44" y="34" width="74" height="54" rx="26" fill="#C2845A"/>
+                <!-- Мордочка -->
+                <rect x="56" y="54" width="50" height="30" rx="15" fill="#9E6540"/>
+                <!-- Ноздри -->
+                <circle cx="72" cy="64" r="2.6" fill="#4A2E1D"/>
+                <circle cx="90" cy="64" r="2.6" fill="#4A2E1D"/>
+                <!-- Улыбочка -->
+                <path d="M81 67V73M74 74C77 77 85 77 88 74" stroke="#4A2E1D" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Спокойные милые глазки -->
+                <path d="M55 51C57 48 62 48 64 51" stroke="#4A2E1D" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M98 51C100 48 105 48 107 51" stroke="#4A2E1D" stroke-width="2.8" stroke-linecap="round"/>
+                <!-- Румянец -->
+                <ellipse cx="56" cy="61" rx="6" ry="3.5" fill="#F29B8E" opacity="0.7"/>
+                <ellipse cx="106" cy="61" rx="6" ry="3.5" fill="#F29B8E" opacity="0.7"/>
+                <!-- Апельсинка на голове (фирменный чилл капибары) -->
+                <circle cx="81" cy="24" r="13" fill="#FF9233"/>
+                <circle cx="77" cy="20" r="3" fill="#FFB973" opacity="0.8"/>
+                <path d="M81 11C84 6 91 7 92 11C88 14 83 13 81 11Z" fill="#6BB359"/>
+                <!-- Сердечки вокруг -->
+                <path d="M27 52C27 48 32 46 34 50C36 46 41 48 41 52C41 57 34 61 34 61C34 61 27 57 27 52Z" fill="#F07167"/>
+                <path d="M123 36C123 33 127 32 128.5 34.5C130 32 134 33 134 36C134 39.5 128.5 42.5 128.5 42.5C128.5 42.5 123 39.5 123 36Z" fill="#F07167"/>
+              </svg>
+            </div>
+
+            <div class="bg-white/85 backdrop-blur-sm px-4 py-3 rounded-2xl border border-[#F2DEC9] shadow-sm">
+            <div class="bg-white/85 backdrop-blur-sm px-4 py-3.5 rounded-2xl border border-[#F2DEC9] shadow-sm">
+              <h2 class="text-2xl font-black text-[#5C3D2E]">
+                Пойдешь со мной на свидание? ❤️
+              </h2>
+            </div>
+          </div>
+
+          <!-- Подсказка-рука поверх скретч-слоя (исчезает при касании) -->
+          <div id="scratchGuide" class="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center text-white">
+            <div class="anim-hand text-4xl drop-shadow-md mb-2">👆</div>
+            <span class="bg-[#5C3D2E]/75 backdrop-blur-xs text-white text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
+              Потри здесь пальцем
+            </span>
+          </div>
+
+          <!-- Верхний скретч-слой (Canvas) -->
+          <canvas id="scratchCanvas"></canvas>
+        </div>
+
+        <!-- Прогресс стирания -->
+        <div class="mt-3 flex items-center justify-center gap-2">
+          <div class="w-32 h-1.5 bg-[#EFE2D6] rounded-full overflow-hidden">
+            <div id="scratchProgressBar" class="h-full bg-[#D4845A] w-0 transition-all duration-150"></div>
+          </div>
+          <span id="scratchPercentText" class="text-xs font-bold text-[#9C7D6E]">0%</span>
+        </div>
+      </div>
+
+      <!-- Кнопка перехода на следующий экран -->
+      <div class="mt-2">
+        <button id="openInviteBtn" onclick="goToScreen(2)" disabled class="btn-cozy w-full py-4 flex items-center justify-center gap-2">
+          <span>Открыть приглашение</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ЭКРАН 2: ТЁПЛОЕ ВСТУПЛЕНИЕ + ПЕРВАЯ ГИФКА КАПИБАР ПОД ОДЕЯЛОМ
+         =================================================================== -->
+    <section class="screen justify-between" id="screen-2">
+      <div class="my-auto flex flex-col items-center text-center">
+
+        <!-- =================================================================
+             МЕСТО ДЛЯ ТВОЕЙ 1-Й ГИФКИ / ВИДЕО (capi1.gif или capi1.mp4)
+             Просто положи файл capi1.gif (или capi1.mp4) рядом с index.html!
+             Пока файла нет — автоматически показывается анимированная 3D-сцена
+             с двумя обнимающимися капибарами под одеялом и фиолетовым бантиком.
+             ================================================================= -->
+        <div class="w-full max-w-[290px] aspect-[4/3.6] rounded-[28px] overflow-hidden bg-[#243242] border-4 border-white shadow-[0_14px_30px_rgba(92,61,46,0.14)] relative mb-5">
+          <!-- Реальный файл пользователя (загрузится автоматически, если лежит в папке) -->
+          <img
+            id="gif1Img"
+            src="./capi1.gif"
+            alt="Уютные капибары под одеялом"
+            class="w-full h-full object-cover hidden"
+            onload="this.classList.remove('hidden'); document.getElementById('fallbackCapi1').classList.add('hidden');"
+            onerror="tryLoadVideo1()"
+          />
+          <video
+            id="vid1"
+            src="./capi1.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            class="w-full h-full object-cover hidden"
+            onloadeddata="this.classList.remove('hidden'); document.getElementById('fallbackCapi1').classList.add('hidden');"
+          ></video>
+
+          <!-- Стильная 3D-стилизованная иллюстрация-заглушка (две капибары под одеялом) -->
+          <div id="fallbackCapi1" class="w-full h-full relative flex items-center justify-center overflow-hidden" style="background: radial-gradient(circle at 50% 25%, #465B73 0%, #243242 75%, #192430 100%);">
+            <!-- Мягкий ночник сверху -->
+            <div class="absolute -top-8 w-44 h-28 rounded-full bg-[#FFE2B8]/20 blur-xl"></div>
+            <!-- Подушка -->
+            <div class="absolute top-8 w-[84%] h-24 rounded-3xl bg-gradient-to-b from-[#667D96] to-[#4A5E75] shadow-inner"></div>
+
+            <!-- SVG-сцена: две 3D-капибары обнимаются -->
+            <svg class="w-full h-full relative z-10 anim-wiggle" viewBox="0 0 260 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="furBoy" cx="40%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#A66D46"/>
+                  <stop offset="100%" stop-color="#693E23"/>
+                </radialGradient>
+                <radialGradient id="furGirl" cx="45%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#E5A978"/>
+                  <stop offset="100%" stop-color="#A86E44"/>
+                </radialGradient>
+                <linearGradient id="blanketGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5D84A6"/>
+                  <stop offset="100%" stop-color="#35526E"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Левая капибара (мальчик) -->
+              <ellipse cx="92" cy="128" rx="42" ry="48" fill="url(#furBoy)"/>
+              <ellipse cx="66" cy="76" rx="9" ry="11" transform="rotate(-20 66 76)" fill="#59331B"/>
+              <rect x="60" y="72" width="66" height="54" rx="26" fill="url(#furBoy)"/>
+              <!-- Мордочка левой капибары -->
+              <ellipse cx="98" cy="103" rx="22" ry="16" fill="#7D4C2D"/>
+              <circle cx="93" cy="98" r="2.3" fill="#2E190C"/>
+              <circle cx="106" cy="98" r="2.3" fill="#2E190C"/>
+              <!-- Влюблённый взгляд -->
+              <path d="M77 91C80 88 85 88 87 91" stroke="#2E190C" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M107 91C110 88 115 88 117 91" stroke="#2E190C" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Правая капибара (девочка с фиолетовым бантиком) -->
+              <ellipse cx="168" cy="132" rx="38" ry="44" fill="url(#furGirl)"/>
+              <ellipse cx="144" cy="84" rx="8" ry="10" transform="rotate(-15 144 84)" fill="#8F5934"/>
+              <ellipse cx="192" cy="84" rx="8" ry="10" transform="rotate(15 192 84)" fill="#8F5934"/>
+              <rect x="138" y="80" width="60" height="50" rx="24" fill="url(#furGirl)"/>
+              <!-- Фиолетовый бантик -->
+              <g transform="translate(182, 74) rotate(18)">
+                <path d="M0 0L-11 -6V6L0 0Z" fill="#9D5CE5"/>
+                <path d="M0 0L11 -6V6L0 0Z" fill="#B67CF5"/>
+                <circle cx="0" cy="0" r="3.5" fill="#7C3AED"/>
+              </g>
+              <!-- Мордочка девочки -->
+              <ellipse cx="165" cy="109" rx="19" ry="14" fill="#BA8056"/>
+              <circle cx="159" cy="105" r="2" fill="#3B2110"/>
+              <circle cx="171" cy="105" r="2" fill="#3B2110"/>
+              <path d="M161 112C163.5 114.5 167.5 114.5 170 112" stroke="#3B2110" stroke-width="2" stroke-linecap="round"/>
+              <!-- Милые реснички и румянец -->
+              <path d="M148 97C150 95 154 95 156 97" stroke="#3B2110" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M174 97C176 95 180 95 182 97" stroke="#3B2110" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="149" cy="106" rx="5" ry="3" fill="#F28B82" opacity="0.65"/>
+              <ellipse cx="182" cy="106" rx="5" ry="3" fill="#F28B82" opacity="0.65"/>
+
+              <!-- Обнимающая лапка поверх -->
+              <rect x="104" y="132" width="48" height="16" rx="8" transform="rotate(-6 104 132)" fill="#8F5934"/>
+
+              <!-- Уютное одеяло -->
+              <path d="M14 156C65 142 195 142 246 156V230H14V156Z" fill="url(#blanketGrad)"/>
+              <path d="M14 156C65 142 195 142 246 156" stroke="#85ACC9" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- Сердечко над ними -->
+              <path class="anim-heart" d="M130 46C130 40 138 38 141 43C144 38 152 40 152 46C152 53 141 59 141 59C141 59 130 53 130 46Z" fill="#FF7B7B"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Тёплый текст приглашения -->
+        <div class="bg-[#FBF5EE] border border-[#F0E0D0] rounded-[26px] p-5 shadow-xs">
+          <h2 class="text-xl font-black text-[#5C3D2E] mb-2">
+            Солнышко ☀️
+          </h2>
+          <p class="text-[15px] leading-relaxed font-semibold text-[#6F5041]">
+            Хочу предложить тебе провести самый уютный вечер, в уютном местечке и с хорошим настроением.
+          </p>
+          <p class="text-[15px] leading-relaxed font-bold text-[#C87449] mt-2">
+            Выбери как ты хочешь провести время 👇
+          </p>
+        </div>
+      </div>
+
+      <button onclick="goToScreen(3)" class="btn-cozy w-full py-4 mt-4 flex items-center justify-center gap-2">
+        <span>Выбрать формат</span>
+        <span>🧡</span>
+      </button>
+    </section>
+
+    <!-- ===================================================================
+         ЭКРАН 3: ВЫБОР МЕСТА / ФОРМАТА СВИДАНИЯ
+         =================================================================== -->
+    <section class="screen justify-between" id="screen-3">
+      <div>
+        <h2 class="text-[22px] font-black text-[#5C3D2E] leading-snug">
+          Куда пойдём? 🐾
+        </h2>
+        <p class="text-sm font-semibold text-[#8C6D5E] mt-0.5">
+          Нажми на вариант, который ближе по настроению
+        </p>
+
+        <!-- Список карточек форматов -->
+        <div class="space-y-2.5 mt-4" id="placeOptions">
+          <div class="option-card p-3.5 flex items-center gap-3.5" data-value="Кино 🎬" onclick="selectPlace(this)">
+            <div class="w-12 h-12 rounded-2xl bg-[#FFF1E4] flex items-center justify-center text-2xl shrink-0">🎬</div>
+            <div class="flex-1">
+              <div class="font-extrabold text-[15.5px] text-[#5C3D2E]">Кино</div>
+              <div class="text-xs font-semibold text-[#8C6D5E]">Уютный зал, попкорн и хороший фильм</div>
+            </div>
+            <div class="check-dot w-6 h-6 rounded-full border-2 border-[#E4D1C1] flex items-center justify-center text-xs text-white transition">✓</div>
+          </div>
+
+          <div class="option-card p-3.5 flex items-center gap-3.5" data-value="Ресторан 🍝" onclick="selectPlace(this)">
+            <div class="w-12 h-12 rounded-2xl bg-[#FFF1E4] flex items-center justify-center text-2xl shrink-0">🍝</div>
+            <div class="flex-1">
+              <div class="font-extrabold text-[15.5px] text-[#5C3D2E]">Ресторан</div>
+              <div class="text-xs font-semibold text-[#8C6D5E]">Вкусный ужин при тёплом свете и долгие разговоры</div>
+            </div>
+            <div class="check-dot w-6 h-6 rounded-full border-2 border-[#E4D1C1] flex items-center justify-center text-xs text-white transition">✓</div>
+          </div>
+
+          <div class="option-card p-3.5 flex items-center gap-3.5" data-value="Погулять 🚶‍♂️" onclick="selectPlace(this)">
+            <div class="w-12 h-12 rounded-2xl bg-[#FFF1E4] flex items-center justify-center text-2xl shrink-0">🚶‍♂️</div>
+            <div class="flex-1">
+              <div class="font-extrabold text-[15.5px] text-[#5C3D2E]">Погулять</div>
+              <div class="text-xs font-semibold text-[#8C6D5E]">Вечерний город, горячий кофе и музыка в наушниках</div>
+            </div>
+            <div class="check-dot w-6 h-6 rounded-full border-2 border-[#E4D1C1] flex items-center justify-center text-xs text-white transition">✓</div>
+          </div>
+
+          <div class="option-card p-3.5 flex items-center gap-3.5" data-value="Посидим дома 🛋️" onclick="selectPlace(this)">
+            <div class="w-12 h-12 rounded-2xl bg-[#FFF1E4] flex items-center justify-center text-2xl shrink-0">🛋️</div>
+            <div class="flex-1">
+              <div class="font-extrabold text-[15.5px] text-[#5C3D2E]">Посидим дома</div>
+              <div class="text-xs font-semibold text-[#8C6D5E]">Плед, вкусняшки, сериал и полный чилл как у капибар</div>
+            </div>
+            <div class="check-dot w-6 h-6 rounded-full border-2 border-[#E4D1C1] flex items-center justify-center text-xs text-white transition">✓</div>
+          </div>
+
+          <!-- Свой вариант -->
+          <div class="option-card p-3.5" data-value="CUSTOM" id="customPlaceCard" onclick="selectPlace(this)">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-[#FFF1E4] flex items-center justify-center text-2xl shrink-0">✨</div>
+              <div class="flex-1">
+                <div class="font-extrabold text-[15.5px] text-[#5C3D2E]">Свой вариант</div>
+                <div class="text-xs font-semibold text-[#8C6D5E]">Предложи любую свою крутую идею</div>
+              </div>
+              <div class="check-dot w-6 h-6 rounded-full border-2 border-[#E4D1C1] flex items-center justify-center text-xs text-white transition">✓</div>
+            </div>
+
+            <!-- Раскрывающееся текстовое поле -->
+            <div id="customPlaceInputWrap" class="hidden mt-3 pt-2.5 border-t border-[#F2E4D8]" onclick="event.stopPropagation()">
+              <input
+                type="text"
+                id="customPlaceInput"
+                placeholder="Напиши, куда бы хотелось..."
+                oninput="handleCustomPlaceInput()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E6C7AE] text-sm font-semibold text-[#5C3D2E] placeholder-[#B59889] focus:outline-none focus:border-[#D4845A]"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="placeNextBtn" onclick="goToScreen(4)" disabled class="btn-cozy w-full py-4 mt-4 flex items-center justify-center gap-2">
+        <span>Дальше</span>
+        <span>→</span>
+      </button>
+    </section>
+
+    <!-- ===================================================================
+         ЭКРАН 4: ВЫБОР ДНЯ, ВРЕМЕНИ И ПОЖЕЛАНИЙ
+         =================================================================== -->
+    <section class="screen justify-between" id="screen-4">
+      <div class="space-y-4">
+        <div>
+          <h2 class="text-[22px] font-black text-[#5C3D2E]">
+            Когда тебе удобно? 📅
+          </h2>
+          <p class="text-sm font-semibold text-[#8C6D5E]">
+            Подстроюсь под твоё расписание
+          </p>
+        </div>
+
+        <!-- Выбор дня -->
+        <div class="bg-[#FBF5EE] p-4 rounded-[24px] border border-[#F0E1D4]">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#B08976] mb-2.5">
+            Выбери день
+          </div>
+          <div class="grid grid-cols-2 gap-2" id="dayGroup">
+            <button type="button" class="chip-btn selected" onclick="selectChip('day', this)">В эту пятницу</button>
+            <button type="button" class="chip-btn" onclick="selectChip('day', this)">В субботу</button>
+            <button type="button" class="chip-btn" onclick="selectChip('day', this)">В воскресенье</button>
+            <button type="button" class="chip-btn" onclick="selectChip('day', this)">В любой день</button>
+          </div>
+        </div>
+
+        <!-- Выбор времени -->
+        <div class="bg-[#FBF5EE] p-4 rounded-[24px] border border-[#F0E1D4]">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#B08976] mb-2.5">
+            Во сколько
+          </div>
+          <div class="flex flex-wrap gap-2" id="timeGroup">
+            <button type="button" class="chip-btn selected flex-1" onclick="selectChip('time', this)">Вечером (18:00–19:00)</button>
+            <button type="button" class="chip-btn" onclick="selectChip('time', this)">Попозже (20:00+)</button>
+            <button type="button" class="chip-btn" onclick="selectChip('time', this)">Днём</button>
+          </div>
+        </div>
+
+        <!-- Пожелания -->
+        <div>
+          <label for="wishInput" class="block text-xs font-extrabold uppercase tracking-wider text-[#8C6D5E] mb-1.5 px-1">
+            Маленькое пожелание (необязательно) 🍊
+          </label>
+          <textarea
+            id="wishInput"
+            rows="2"
+            placeholder="Например: хочу роллы, какао или конкретный фильм..."
+            class="w-full p-3.5 rounded-2xl bg-white border-2 border-[#F0E1D4] text-sm font-semibold text-[#5C3D2E] placeholder-[#B59889] focus:outline-none focus:border-[#D4845A] resize-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <button onclick="prepareSummaryAndFinish()" class="btn-cozy w-full py-4 mt-4 flex items-center justify-center gap-2">
+        <span>Готово!</span>
+        <span>💌</span>
+      </button>
+    </section>
+
+    <!-- ===================================================================
+         ЭКРАН 5: ФИНАЛ + ВТОРАЯ ГИФКА КАПИБАР + ОТПРАВКА В TELEGRAM (@aivazzzka)
+         =================================================================== -->
+    <section class="screen justify-between" id="screen-5">
+      <div class="flex flex-col items-center">
+
+        <!-- =================================================================
+             МЕСТО ДЛЯ ТВОЕЙ 2-Й ГИФКИ / ВИДЕО (capi2.gif или capi2.mp4)
+             Положи файл capi2.gif (или capi2.mp4) в ту же папку, что и index.html!
+             Пока файла нет — отображается анимированная 3D-сцена парочки капибар
+             с сердечком на груди и зелёной бабочкой, идущих за лапки.
+             ================================================================= -->
+        <div class="w-full max-w-[250px] aspect-[4/3.2] rounded-[26px] overflow-hidden bg-[#F7E5D4] border-4 border-white shadow-[0_12px_28px_rgba(92,61,46,0.14)] relative mb-3.5">
+          <img
+            id="gif2Img"
+            src="./capi2.gif"
+            alt="Парочка капибар за лапки"
+            class="w-full h-full object-cover hidden"
+            onload="this.classList.remove('hidden'); document.getElementById('fallbackCapi2').classList.add('hidden');"
+            onerror="tryLoadVideo2()"
+          />
+          <video
+            id="vid2"
+            src="./capi2.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            class="w-full h-full object-cover hidden"
+            onloadeddata="this.classList.remove('hidden'); document.getElementById('fallbackCapi2').classList.add('hidden');"
+          ></video>
+
+          <!-- Анимированная 3D-сцена: парочка капибар с сердечком и бабочкой -->
+          <div id="fallbackCapi2" class="w-full h-full relative flex items-center justify-center" style="background: linear-gradient(180deg, #FDE8D3 0%, #E7C9AF 75%, #C9AD93 100%);">
+            <svg class="w-full h-full anim-float" viewBox="0 0 260 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="capiPair1" cx="40%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#D69463"/>
+                  <stop offset="100%" stop-color="#965B33"/>
+                </radialGradient>
+                <radialGradient id="capiPair2" cx="40%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#BD7C4E"/>
+                  <stop offset="100%" stop-color="#7D4927"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Тень под лапками -->
+              <ellipse cx="130" cy="190" rx="86" ry="10" fill="#8C6D56" opacity="0.35"/>
+
+              <!-- Левая капибара (девочка с розовым бантиком и сердечком на груди) -->
+              <g transform="translate(8, 8)">
+                <ellipse cx="76" cy="130" rx="34" ry="44" fill="url(#capiPair1)"/>
+                <!-- Светлое сердечко на пузике -->
+                <path d="M76 116C76 110 85 107 88 113C91 107 100 110 100 116C100 124 88 132 88 132C88 132 76 124 76 116Z" transform="translate(-12, 4)" fill="#F7D7B5"/>
+                <!-- Ножки -->
+                <rect x="54" y="164" width="15" height="16" rx="7" fill="#7D4927"/>
+                <rect x="82" y="164" width="15" height="16" rx="7" fill="#7D4927"/>
+                <!-- Голова и ушки -->
+                <ellipse cx="54" cy="54" rx="7" ry="9" transform="rotate(-18 54 54)" fill="#7D4927"/>
+                <ellipse cx="96" cy="54" rx="7" ry="9" transform="rotate(18 96 54)" fill="#7D4927"/>
+                <rect x="48" y="50" width="54" height="44" rx="22" fill="url(#capiPair1)"/>
+                <!-- Розовый бантик -->
+                <g transform="translate(86, 46) rotate(16)">
+                  <path d="M0 0L-10 -5V5L0 0Z" fill="#F48FB1"/>
+                  <path d="M0 0L10 -5V5L0 0Z" fill="#F8BBD0"/>
+                  <circle cx="0" cy="0" r="3" fill="#EC407A"/>
+                </g>
+                <!-- Мордочка -->
+                <ellipse cx="76" cy="76" rx="18" ry="12" fill="#A66A41"/>
+                <circle cx="71" cy="72" r="2" fill="#2E190C"/>
+                <circle cx="82" cy="72" r="2" fill="#2E190C"/>
+                <path d="M72 79C74 81 78 81 80 79" stroke="#2E190C" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="60" cy="66" r="2.8" fill="#2E190C"/>
+                <circle cx="92" cy="66" r="2.8" fill="#2E190C"/>
+              </g>
+
+              <!-- Правая капибара (джентльмен в зелёной бабочке) -->
+              <g transform="translate(12, 0)">
+                <ellipse cx="164" cy="126" rx="38" ry="50" fill="url(#capiPair2)"/>
+                <!-- Ножки -->
+                <rect x="140" y="168" width="17" height="18" rx="8" fill="#633619"/>
+                <rect x="172" y="168" width="17" height="18" rx="8" fill="#633619"/>
+                <!-- Голова и ушки -->
+                <ellipse cx="138" cy="40" rx="8" ry="10" transform="rotate(-18 138 40)" fill="#633619"/>
+                <ellipse cx="188" cy="40" rx="8" ry="10" transform="rotate(18 188 40)" fill="#633619"/>
+                <rect x="132" y="36" width="62" height="50" rx="24" fill="url(#capiPair2)"/>
+                <!-- Мордочка -->
+                <ellipse cx="162" cy="66" rx="20" ry="14" fill="#915731"/>
+                <circle cx="156" cy="62" r="2.2" fill="#2E190C"/>
+                <circle cx="168" cy="62" r="2.2" fill="#2E190C"/>
+                <path d="M157 70C160 73 165 73 168 70" stroke="#2E190C" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="145" cy="54" r="3" fill="#2E190C"/>
+                <circle cx="180" cy="54" r="3" fill="#2E190C"/>
+                <!-- Зелёная бабочка -->
+                <g transform="translate(162, 92)">
+                  <path d="M0 0L-15 -8V8L0 0Z" fill="#4C7C59"/>
+                  <path d="M0 0L15 -8V8L0 0Z" fill="#5E946D"/>
+                  <rect x="-3" y="-4" width="6" height="8" rx="2" fill="#35593F"/>
+                </g>
+              </g>
+
+              <!-- Лапки держатся вместе в центре -->
+              <rect x="108" y="128" width="24" height="12" rx="6" fill="#9E633B"/>
+              <rect x="122" y="126" width="24" height="12" rx="6" fill="#7D4927"/>
+              <path class="anim-heart" d="M123 108C123 104 128 102 130 105.5C132 102 137 104 137 108C137 112.5 130 116.5 130 116.5C130 116.5 123 112.5 123 108Z" fill="#F07167"/>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="text-xl font-black text-[#5C3D2E] text-center mb-2.5">
+          Ура! План свидания готов 🎉
+        </h2>
+
+        <!-- Билетик-чек со всеми выбранными пунктами -->
+        <div class="ticket-box w-full p-4 space-y-2 text-sm shadow-xs">
+          <div class="flex justify-between items-center border-b border-dashed border-[#EAD2BE] pb-1.5">
+            <span class="font-bold text-[#8C6D5E]">Формат:</span>
+            <span class="font-extrabold text-[#5C3D2E] text-right" id="summaryPlace">—</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-dashed border-[#EAD2BE] pb-1.5">
+            <span class="font-bold text-[#8C6D5E]">День:</span>
+            <span class="font-extrabold text-[#5C3D2E]" id="summaryDay">—</span>
+          </div>
+          <div class="flex justify-between items-center" id="summaryTimeRow">
+            <span class="font-bold text-[#8C6D5E]">Время:</span>
+            <span class="font-extrabold text-[#5C3D2E]" id="summaryTime">—</span>
+          </div>
+          <div class="hidden pt-1.5 border-t border-dashed border-[#EAD2BE]" id="summaryWishRow">
+            <span class="font-bold text-[#8C6D5E] block text-xs">Пожелание:</span>
+            <span class="font-extrabold text-[#C87449] text-xs" id="summaryWish"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Кнопки отправки в Telegram и копирования -->
+      <div class="space-y-2 mt-3">
+        <button onclick="sendToTelegram()" class="btn-cozy w-full py-3.5 flex items-center justify-center gap-2 text-[15.5px]">
+          <span>Отправить ответ в Telegram</span>
+          <span>✈️</span>
+        </button>
+
+        <button onclick="copyInviteAnswer()" id="copyBtn" class="btn-secondary w-full py-2.5 text-xs flex items-center justify-center gap-1.5">
+          <span>📋</span>
+          <span id="copyBtnText">Скопировать ответ (если не открылся TG)</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =====================================================================
+       СОСТОЯНИЕ ПРИГЛАШЕНИЯ И НАСТРОЙКИ
+       ===================================================================== */
+    const TELEGRAM_USERNAME = 'aivazzzka'; // Ник получателя ответа в Telegram
+
+    const state = {
+      currentScreen: 1,
+      soundEnabled: true,
+      scratchRevealed: false,
+      place: '',
+      isCustomPlace: false,
+      day: 'В эту пятницу',
+      time: 'Вечером (18:00–19:00)',
+      wish: ''
+    };
+
+    /* =====================================================================
+       МЯГКИЙ ТАКТИЛЬНЫЙ ЗВУК (WEB AUDIO API) + ВИБРАЦИЯ
+       ===================================================================== */
+    let audioCtx = null;
+
+    function playCozyPop(type = 'tap') {
+      // Лёгкая вибрация на поддерживаемых смартфонах
+      if (navigator.vibrate) {
+        navigator.vibrate(type === 'success' ? [25, 40, 35] : 22);
+      }
+
+      if (!state.soundEnabled) return;
+
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'success') {
+          // Тёплый двойной аккорд при открытии скретч-карты
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.16); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else {
+          // Мягкий «пузырёк/поп» при нажатии кнопок
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.075);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.095);
+        }
+      } catch (e) {
+        // Игнорируем ограничения автоплея звука в браузере
+      }
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundToggle').textContent = state.soundEnabled ? '🔊' : '🔇';
+      if (state.soundEnabled) playCozyPop('tap');
+    }
+
+    /* =====================================================================
+       РЕЗЕРВНАЯ ЗАГРУЗКА .MP4 ЕСЛИ НЕТ .GIF
+       ===================================================================== */
+    function tryLoadVideo1() {
+      const vid = document.getElementById('vid1');
+      if (vid && vid.readyState >= 2) {
+        vid.classList.remove('hidden');
+        document.getElementById('fallbackCapi1').classList.add('hidden');
+      }
+    }
+
+    function tryLoadVideo2() {
+      const vid = document.getElementById('vid2');
+      if (vid && vid.readyState >= 2) {
+        vid.classList.remove('hidden');
+        document.getElementById('fallbackCapi2').classList.add('hidden');
+      }
+    }
+
+    /* =====================================================================
+       НАВИГАЦИЯ МЕЖДУ ЭКРАНАМИ
+       ===================================================================== */
+    function goToScreen(step) {
+      playCozyPop('tap');
+      state.currentScreen = step;
+
+      // Переключаем активную секцию
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`screen-${step}`);
+      if (target) target.classList.add('active');
+
+      // Обновляем верхний прогресс-бар
+      for (let i = 1; i <= 5; i++) {
+        const bar = document.getElementById(`prog-${i}`);
+        if (bar) {
+          bar.style.width = i <= step ? '100%' : '0%';
+        }
+      }
+
+      // Кнопка «Назад» видна со 2-го экрана
+      const backBtn = document.getElementById('backBtn');
+      if (step > 1) {
+        backBtn.classList.remove('invisible');
+      } else {
+        backBtn.classList.add('invisible');
+      }
+    }
+
+    function goBack() {
+      if (state.currentScreen > 1) {
+        goToScreen(state.currentScreen - 1);
+      }
+    }
+
+    /* =====================================================================
+       ЭКРАН 1: СКРЕТЧ-КАРТА (CANVAS СТИРАНИЕ ПАЛЬЦЕМ)
+       ===================================================================== */
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    let isDrawing = false;
+    let lastPoint = null;
+    let checkThrottle = 0;
+
+    function initScratchCard() {
+      const container = document.getElementById('scratchContainer');
+      const rect = container.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+
+      // Тёплый золотисто-карамельный градиент скретч-слоя
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#E9B384');
+      grad.addColorStop(0.5, '#DC9662');
+      grad.addColorStop(1, '#C97D4B');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Декоративный паттерн из лапок, сердечек и апельсинок на слое стирания
+      ctx.fillStyle = 'rgba(255, 250, 244, 0.22)';
+      ctx.font = '24px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const icons = ['🐾', '🍊', '🧡', '✨'];
+      const stepX = 56;
+      const stepY = 56;
+      let idx = 0;
+
+      for (let y = 28; y < h; y += stepY) {
+        for (let x = 28; x < w; x += stepX) {
+          ctx.save();
+          ctx.translate(x + (y % 112 === 0 ? 12 : -8), y);
+          ctx.rotate(((idx % 3) - 1) * 0.25);
+          ctx.fillText(icons[idx % icons.length], 0, 0);
+          ctx.restore();
+          idx++;
+        }
+      }
+
+      // Мягкая внутренняя рамка
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(12, 12, w - 24, h - 24);
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function scratchAt(pos) {
+      if (state.scratchRevealed) return;
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 46; // Комфортная толщина стирания пальцем
+
+      ctx.beginPath();
+      if (lastPoint) {
+        ctx.moveTo(lastPoint.x, lastPoint.y);
+        ctx.lineTo(pos.x, pos.y);
+      } else {
+        ctx.moveTo(pos.x, pos.y);
+        ctx.lineTo(pos.x + 0.1, pos.y + 0.1);
+      }
+      ctx.stroke();
+      lastPoint = pos;
+
+      // Проверяем процент стёртой области каждые несколько движений
+      checkThrottle++;
+      if (checkThrottle % 6 === 0) {
+        updateScratchProgress();
+      }
+    }
+
+    function updateScratchProgress() {
+      if (state.scratchRevealed) return;
+
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparentPixels = 0;
+      const stride = 32; // Сэмплируем каждый 8-й пиксель для высокой скорости на телефоне
+      let totalSampled = 0;
+
+      for (let i = 3; i < pixels.length; i += stride) {
+        totalSampled++;
+        if (pixels[i] < 128) transparentPixels++;
+      }
+
+      const percent = Math.min(100, Math.round((transparentPixels / totalSampled) * 100));
+      document.getElementById('scratchProgressBar').style.width = `${Math.min(100, percent * 2)}%`;
+      document.getElementById('scratchPercentText').textContent = `${Math.min(100, percent * 2)}%`;
+
+      // Когда стёрто ~46% площади — плавно раскрываем открытку целиком!
+      if (percent >= 46) {
+        revealScratchCard();
+      }
+    }
+
+    function revealScratchCard() {
+      if (state.scratchRevealed) return;
+      state.scratchRevealed = true;
+
+      playCozyPop('success');
+      canvas.classList.add('revealed');
+      document.getElementById('scratchGuide').style.display = 'none';
+      document.getElementById('scratchProgressBar').style.width = '100%';
+      document.getElementById('scratchPercentText').textContent = '100%';
+      document.getElementById('scratchHintText').textContent = 'Ура! Секрет раскрыт 🧡';
+
+      // Активируем кнопку продолжения
+      const btn = document.getElementById('openInviteBtn');
+      btn.disabled = false;
+
+      // Запускаем праздничный салют из сердечек и апельсинок
+      spawnConfettiBurst();
+    }
+
+    function spawnConfettiBurst() {
+      const container = document.getElementById('scratchContainer');
+      const rect = container.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const emojis = ['🧡', '✨', '🍊', '🐾', '❤️', '🥰'];
+
+      for (let i = 0; i < 22; i++) {
+        const el = document.createElement('div');
+        el.className = 'particle';
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = `${centerX}px`;
+        el.style.top = `${centerY}px`;
+
+        const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.4;
+        const dist = 90 + Math.random() * 140;
+        el.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--ty', `${Math.sin(angle) * dist - 30}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 360}deg`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1350);
+      }
+    }
+
+    // Обработчики событий мыши и тачскрина для скретч-карты
+    function startScratch(e) {
+      if (e.cancelable) e.preventDefault();
+      isDrawing = true;
+      document.getElementById('scratchGuide').style.opacity = '0';
+      lastPoint = getPointerPos(e);
+      scratchAt(lastPoint);
+    }
+
+    function moveScratch(e) {
+      if (!isDrawing) return;
+      if (e.cancelable) e.preventDefault();
+      scratchAt(getPointerPos(e));
+    }
+
+    function endScratch() {
+      isDrawing = false;
+      lastPoint = null;
+      updateScratchProgress();
+    }
+
+    canvas.addEventListener('mousedown', startScratch);
+    window.addEventListener('mousemove', moveScratch);
+    window.addEventListener('mouseup', endScratch);
+
+    canvas.addEventListener('touchstart', startScratch, { passive: false });
+    canvas.addEventListener('touchmove', moveScratch, { passive: false });
+    canvas.addEventListener('touchend', endScratch);
+
+    /* =====================================================================
+       ЭКРАН 3: ВЫБОР МЕСТА / ФОРМАТА
+       ===================================================================== */
+    function selectPlace(cardEl) {
+      playCozyPop('tap');
+
+      // Снимаем выделение со всех карточек
+      document.querySelectorAll('#placeOptions .option-card').forEach(card => {
+        card.classList.remove('selected');
+        const dot = card.querySelector('.check-dot');
+        dot.style.backgroundColor = 'transparent';
+        dot.style.borderColor = '#E4D1C1';
+      });
+
+      // Выделяем текущую карточку
+      cardEl.classList.add('selected');
+      const activeDot = cardEl.querySelector('.check-dot');
+      activeDot.style.backgroundColor = '#D4845A';
+      activeDot.style.borderColor = '#D4845A';
+
+      const val = cardEl.dataset.value;
+      const customWrap = document.getElementById('customPlaceInputWrap');
+      const nextBtn = document.getElementById('placeNextBtn');
+
+      if (val === 'CUSTOM') {
+        state.isCustomPlace = true;
+        customWrap.classList.remove('hidden');
+        const customText = document.getElementById('customPlaceInput').value.trim();
+        state.place = customText ? `Свой вариант: ${customText} ✨` : '';
+        nextBtn.disabled = !customText;
+        setTimeout(() => document.getElementById('customPlaceInput').focus(), 80);
+      } else {
+        state.isCustomPlace = false;
+        customWrap.classList.add('hidden');
+        state.place = val;
+        nextBtn.disabled = false;
+      }
+    }
+
+    function handleCustomPlaceInput() {
+      const customText = document.getElementById('customPlaceInput').value.trim();
+      state.place = customText ? `Свой вариант: ${customText} ✨` : '';
+      document.getElementById('placeNextBtn').disabled = !customText;
+    }
+
+    /* =====================================================================
+       ЭКРАН 4: ВЫБОР ДНЯ И ВРЕМЕНИ
+       ===================================================================== */
+    function selectChip(groupName, btnEl) {
+      playCozyPop('tap');
+      const containerId = groupName === 'day' ? 'dayGroup' : 'timeGroup';
+      document.querySelectorAll(`#${containerId} .chip-btn`).forEach(btn => {
+        btn.classList.remove('selected');
+      });
+      btnEl.classList.add('selected');
+      state[groupName] = btnEl.textContent.trim();
+    }
+
+    /* =====================================================================
+       ЭКРАН 5: ФОРМИРОВАНИЕ ИТОГОВОГО БИЛЕТИКА И ОТПРАВКА В TELEGRAM
+       ===================================================================== */
+    function prepareSummaryAndFinish() {
+      state.wish = document.getElementById('wishInput').value.trim();
+
+      document.getElementById('summaryPlace').textContent = state.place || 'Сюрприз ✨';
+      document.getElementById('summaryDay').textContent = state.day;
+      document.getElementById('summaryTime').textContent = state.time;
+
+      const wishRow = document.getElementById('summaryWishRow');
+      if (state.wish) {
+        document.getElementById('summaryWish').textContent = state.wish;
+        wishRow.classList.remove('hidden');
+      } else {
+        wishRow.classList.add('hidden');
+      }
+
+      goToScreen(5);
+      playCozyPop('success');
+    }
+
+    function buildTelegramMessage() {
+      let msg = `Привет! Я открыла твоё приглашение с капибарами 🧡🐾\n\n`;
+      msg += `✨ Формат: ${state.place}\n`;
+      msg += `📅 Когда: ${state.day}\n`;
+      msg += `⏰ Время: ${state.time}\n`;
+      if (state.wish) {
+        msg += `🍊 Пожелание: ${state.wish}\n`;
+      }
+      msg += `\nПогнали на свидание! 🥰`;
+      return msg;
+    }
+
+    function sendToTelegram() {
+      playCozyPop('success');
+      const text = encodeURIComponent(buildTelegramMessage());
+      const tgUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${text}`;
+      window.open(tgUrl, '_blank');
+    }
+
+    function copyInviteAnswer() {
+      playCozyPop('tap');
+      const text = buildTelegramMessage();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        const btnText = document.getElementById('copyBtnText');
+        btnText.textContent = 'Скопировано! Теперь можно вставить в чат 🧡';
+        setTimeout(() => {
+          btnText.textContent = 'Скопировать ответ (если не открылся TG)';
+        }, 3000);
+      } catch (err) {
+        // Резервный сценарий
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    // Инициализация скретч-карты при загрузке страницы
+    window.addEventListener('load', () => {
+      initScratchCard();
+    });
+  </script>
+</body>
+</html>
